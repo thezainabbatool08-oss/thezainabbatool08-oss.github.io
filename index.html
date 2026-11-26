@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zainab Batool</title>
+<meta name="description" content="Events, partnerships and programs that fill rooms. KufiCon 2026, YIC Prague, GLF Italy and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a festival poster. Full-bleed colour blocks, thick ink outlines, hard shadows, tilted work. Every section gets its own colour; the work is always the loudest thing on screen. */
+:root{
+  --ink:#12121A;
+  --white:#FFFFFF;
+  --yellow:#FFD426;
+  --pink:#FF4B9A;
+  --cobalt:#2437FF;
+  --orange:#FF6A1F;
+  --teal:#12D6C4;
+  --lime:#C4F43A;
+  --display:'Unbounded','Arial Black',Impact,sans-serif;
+  --body:'Figtree','Segoe UI',system-ui,sans-serif;
+  --line:3px solid var(--ink);
+  --shadow:6px 6px 0 var(--ink);
+  --gutter:clamp(18px,5vw,72px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gutter)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.95}
+.sticker{display:inline-block;font-family:var(--display);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.02em;padding:9px 16px;border:var(--line);border-radius:999px;background:var(--white);box-shadow:3px 3px 0 var(--ink);line-height:1}
+.pink{background:var(--pink)}.yellow{background:var(--yellow)}.lime{background:var(--lime)}.teal{background:var(--teal)}.orange{background:var(--orange)}.cobalt{background:var(--cobalt);color:#fff}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:var(--white);border-bottom:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:900;font-size:15px;text-decoration:none;text-transform:uppercase}
+.brand i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pink);border:var(--line);font-style:normal;font-size:14px}
+.nav ul{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.nav a.pill{display:inline-block;font-weight:700;font-size:14.5px;text-decoration:none;padding:8px 15px;border:var(--line);border-radius:999px;background:var(--white)}
+.nav a.pill:hover{background:var(--yellow)}
+.nav a.pill.go{background:var(--ink);color:#fff}
+.nav a.pill.go:hover{background:var(--pink);color:var(--ink)}
+
+/* hero */
+.hero{background:var(--yellow);border-bottom:var(--line);padding:clamp(34px,5vw,68px) 0 clamp(54px,7vw,96px);position:relative;overflow:hidden}
+.hero h1{font-size:clamp(46px,11.2vw,160px);line-height:.88;letter-spacing:-.045em}
+.hero h1 span{display:block}
+.hero h1 .o{color:var(--cobalt);-webkit-text-stroke:0}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.tags .sticker:nth-child(1){transform:rotate(-3deg)}
+.tags .sticker:nth-child(2){transform:rotate(2deg)}
+.tags .sticker:nth-child(3){transform:rotate(-1.5deg)}
+.tags .sticker:nth-child(4){transform:rotate(3deg)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);margin-top:clamp(26px,4vw,48px);align-items:center}
+.shout{font-family:var(--display);font-weight:800;font-size:clamp(22px,2.9vw,38px);line-height:1.12;text-transform:uppercase;letter-spacing:-.02em;margin:0}
+.shout mark{background:var(--ink);color:var(--yellow);padding:0 .15em}
+.lead{margin:20px 0 0;font-size:19px;max-width:44ch;font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:999px;border:var(--line);background:var(--ink);color:#fff;font-family:var(--display);font-weight:800;font-size:13.5px;text-transform:uppercase;text-decoration:none;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.btn.alt{background:var(--white);color:var(--ink)}
+.collage{position:relative;min-height:clamp(300px,38vw,500px)}
+.collage button{all:unset;cursor:zoom-in;display:block;position:absolute;border:var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:var(--ink);transition:transform .25s}
+.collage button:focus-visible{outline:4px solid var(--cobalt);outline-offset:4px}
+.collage img{width:100%;height:auto}
+.collage .c1{width:74%;left:0;top:0;transform:rotate(-3.5deg);z-index:2}
+.collage .c2{width:60%;right:0;top:30%;transform:rotate(3deg);z-index:3}
+.collage .c3{width:56%;left:8%;bottom:0;transform:rotate(-1.5deg);z-index:1}
+.collage button:hover{transform:rotate(0) scale(1.03);z-index:5}
+.badge{position:absolute;right:-6px;top:-18px;z-index:6;width:clamp(98px,12vw,142px);aspect-ratio:1;border-radius:50%;background:var(--pink);border:var(--line);box-shadow:var(--shadow);display:grid;place-items:center;text-align:center;transform:rotate(12deg);font-family:var(--display);line-height:1}
+.badge b{display:block;font-size:clamp(24px,3.2vw,38px);font-weight:900}
+.badge span{display:block;font-size:clamp(8.5px,1vw,11px);font-weight:800;text-transform:uppercase;margin-top:4px}
+
+/* marquee */
+.marquee{background:var(--pink);border-bottom:var(--line);overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:0;animation:slide 28s linear infinite;padding:14px 0}
+.marquee .item{font-family:var(--display);font-weight:900;font-size:clamp(18px,2.4vw,28px);text-transform:uppercase;padding:0 22px;display:inline-flex;align-items:center;gap:44px}
+.marquee .item::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--ink)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:clamp(60px,8vw,112px) 0;border-bottom:var(--line)}
+.sec-title{font-size:clamp(34px,6.4vw,92px);margin-bottom:clamp(24px,3.4vw,44px)}
+.work{background:var(--cobalt);color:#fff}
+.case-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
+.case-head p{margin:0;max-width:46ch;font-size:19px;font-weight:500}
+.statrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:clamp(26px,4vw,44px) 0}
+.stat{border:var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);color:var(--ink)}
+.stat:nth-child(1){background:var(--yellow);transform:rotate(-1deg)}
+.stat:nth-child(2){background:var(--lime);transform:rotate(.8deg)}
+.stat:nth-child(3){background:var(--teal);transform:rotate(-.6deg)}
+.stat b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(34px,5vw,64px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;font-weight:600;font-size:15.5px;line-height:1.35}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.bento figure{margin:0}
+.bento figure:first-child{grid-column:1/-1}
+.bento button{all:unset;display:block;width:100%;cursor:zoom-in;border:var(--line);border-radius:16px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);background:var(--ink);transition:transform .2s}
+.bento button:hover{transform:translate(-3px,-3px) rotate(-.4deg)}
+.bento button:focus-visible{outline:4px solid var(--yellow);outline-offset:4px}
+.bento img{width:100%;height:auto}
+.bento figcaption{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:600;font-size:15.5px;line-height:1.35}
+.bento figcaption .sticker{flex:none;color:var(--ink)}
+.did{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,64px)}
+.did div{background:#fff;color:var(--ink);border:var(--line);border-radius:16px;padding:20px 22px;font-weight:500;font-size:16.5px;line-height:1.5}
+.did div b{display:block;font-family:var(--display);font-size:13px;text-transform:uppercase;margin-bottom:8px;font-weight:800}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.links a{display:inline-block;padding:10px 18px;border:var(--line);border-radius:999px;background:var(--white);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:3px 3px 0 var(--ink);font-size:15px}
+.links a:hover{background:var(--yellow)}
+
+
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
+.open{display:block;text-decoration:none;background:#fff;border:var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px;max-width:270px;transform:rotate(3deg);margin-top:10px;transition:transform .2s}
+.open:hover{transform:rotate(0) scale(1.03)}
+.open b{display:block;font-family:var(--display);font-weight:900;font-size:17px;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
+.open span{display:block;margin-top:8px;font-weight:600;font-size:15px;line-height:1.35}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--lime);border:var(--line);margin-bottom:10px;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(18,18,26,.18)}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.process{background:var(--ink);color:#fff}
+.process .sec-title{color:#fff}
+.pintro{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end}
+.pintro p{margin:0;max-width:46ch;font-size:19px;font-weight:500;color:#E7E7F2}
+.rooms{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.rooms .sticker{font-size:11.5px;padding:8px 13px;color:var(--ink)}
+.pframe{margin:0}
+.pframe button{all:unset;display:block;width:100%;cursor:zoom-in;border:3px solid #fff;border-radius:16px;overflow:hidden;background:#fff;box-shadow:10px 10px 0 var(--pink);transition:transform .2s}
+.pframe button:hover{transform:translate(-3px,-3px)}
+.pframe button:focus-visible{outline:4px solid var(--yellow);outline-offset:4px}
+.pframe img{width:100%;height:auto}
+.pframe figcaption{margin-top:20px;font-weight:600;font-size:16px;line-height:1.4;color:#E7E7F2;max-width:70ch}
+.pframe figcaption b{color:var(--yellow);font-family:var(--display);font-size:12.5px;text-transform:uppercase;display:block;margin-bottom:6px;font-weight:800}
+.psteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:clamp(30px,4vw,48px) 0}
+.pstep{border:3px solid #fff;border-radius:18px;padding:20px 22px;background:transparent}
+.pstep .sticker{margin-bottom:14px;color:var(--ink)}
+.pstep p{margin:0;font-weight:500;font-size:16.5px;color:#E7E7F2}
+.ptwo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,52px);margin-top:clamp(40px,5vw,72px);align-items:start}
+.ptwo .pframe button{box-shadow:8px 8px 0 var(--cyanx,var(--teal))}
+.ptwo .pframe:nth-child(2) button{box-shadow:8px 8px 0 var(--yellow)}
+.pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,52px)}
+.pstats .stat{transform:none}
+.pstats .stat:nth-child(1){background:var(--pink);transform:rotate(-.8deg)}
+.pstats .stat:nth-child(2){background:var(--yellow);transform:rotate(.7deg)}
+.pstats .stat:nth-child(3){background:var(--lime);transform:rotate(-.5deg)}
+@media (max-width:1000px){.top{grid-template-columns:1fr}.open{transform:rotate(-1.5deg);max-width:340px}.psteps,.ptwo,.pstats{grid-template-columns:1fr}}
+
+/* yeses */
+.yeses{background:var(--orange)}
+.yeses-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.note{margin:0;max-width:40ch;font-weight:600;font-size:16px}
+.wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:clamp(30px,4vw,52px);align-items:start}
+.card{margin:0}
+.card button{all:unset;display:block;width:100%;cursor:zoom-in;border:var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:#fff;transition:transform .2s}
+.card button:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.card img{width:100%;height:auto}
+.card:nth-child(1) button{transform:rotate(-2deg)}
+.card:nth-child(2) button{transform:rotate(1.5deg)}
+.card:nth-child(3) button{transform:rotate(-1deg)}
+.card:nth-child(4) button{transform:rotate(2deg)}
+.card:nth-child(5) button{transform:rotate(-1.5deg)}
+.card button:hover{transform:rotate(0) scale(1.04)}
+.card figcaption{margin-top:16px}
+.card figcaption .sticker{font-size:11.5px;padding:8px 12px;max-width:100%;white-space:normal;line-height:1.15}
+
+/* giic */
+.giic{background:var(--teal)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.panel{background:#fff;border:var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);box-shadow:var(--shadow)}
+.panel h3{font-size:15px;margin-bottom:14px;letter-spacing:0}
+.panel ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.panel li{padding-left:26px;position:relative;font-weight:500}
+.panel li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--pink);border:2px solid var(--ink)}
+.giic .lead{font-size:20px;max-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips .sticker{font-size:11.5px;padding:8px 13px}
+.chips .sticker:nth-child(5n+1){background:var(--yellow)}
+.chips .sticker:nth-child(5n+2){background:var(--pink)}
+.chips .sticker:nth-child(5n+3){background:var(--lime)}
+.chips .sticker:nth-child(5n+4){background:var(--orange)}
+.chips .sticker:nth-child(5n+5){background:#fff}
+.headway{margin-top:22px;padding:16px 18px;border:var(--line);border-radius:14px;background:var(--yellow);font-weight:600;font-size:16px;line-height:1.45;box-shadow:4px 4px 0 var(--ink)}
+
+
+.cloud li.core{background:var(--ink)!important;color:#fff}
+.proof{margin-top:clamp(40px,5vw,64px)}
+.proof h3{font-size:clamp(22px,3vw,34px);margin-bottom:8px}
+.proof .pnote{margin:0 0 22px;font-weight:600;font-size:16.5px;max-width:62ch}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.win{background:#fff;border:var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s}
+.win:hover{transform:translate(-3px,-3px) rotate(-.4deg)}
+.win:nth-child(2):hover{transform:translate(-3px,-3px) rotate(.4deg)}
+.bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:var(--line);background:var(--ink);color:#fff;font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:0;text-transform:none}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--pink);flex:none}
+.bar i:nth-child(2){background:var(--yellow)}.bar i:nth-child(3){background:var(--lime)}
+.bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.win .body{padding:22px 22px 24px;display:grid;gap:10px;flex:1}
+.win .tag{font-family:var(--display);font-weight:800;font-size:12px;text-transform:uppercase}
+.win h4{font-family:var(--display);font-weight:900;font-size:clamp(22px,2.4vw,30px);line-height:1;text-transform:uppercase;letter-spacing:-.03em;margin:0}
+.win .facts{font-weight:600;font-size:16px;line-height:1.4;margin:0}
+.win .go{margin-top:auto;font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.win.a .body{background:var(--pink)}.win.b .body{background:var(--yellow)}.win.c .body{background:var(--lime)}
+@media (max-width:1000px){.pgrid{grid-template-columns:1fr}}
+
+
+.shot{margin:0}
+.shot button{all:unset;display:block;width:100%;cursor:zoom-in;border:var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:#fff;transition:transform .2s}
+.shot button:hover{transform:translate(-3px,-3px)}
+.shot button:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.shot .bar{display:flex}
+.shot img{width:100%;height:auto}
+.shot figcaption{margin-top:16px;font-weight:600;font-size:15.5px;line-height:1.4}
+.shot figcaption b{display:block;font-family:var(--display);font-size:12.5px;text-transform:uppercase;margin-bottom:4px;font-weight:800}
+
+/* more */
+.more{background:var(--lime)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mini{background:#fff;border:var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.mini:nth-child(1){transform:rotate(-.8deg)}
+.mini:nth-child(2){transform:rotate(.6deg)}
+.mini:nth-child(3){transform:rotate(-.5deg)}
+.mini .when{font-family:var(--display);font-weight:800;font-size:12px;text-transform:uppercase}
+.mini h3{font-size:21px;margin:12px 0 4px;line-height:1.05}
+.mini .org{margin:0 0 14px;font-weight:600;font-size:15.5px}
+.mini ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15.5px}
+
+
+.comm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,3vw,44px);align-items:center;background:var(--pink);border:var(--line);border-radius:24px;box-shadow:var(--shadow);padding:clamp(22px,3.4vw,40px);margin-bottom:clamp(40px,5vw,64px);transform:rotate(-.4deg)}
+.comm h3{font-size:clamp(26px,3.6vw,48px);line-height:.95}
+.comm p{margin:14px 0 0;font-weight:600;font-size:18px;max-width:40ch}
+.comm ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.comm li{background:#fff;border:var(--line);border-radius:14px;padding:12px 16px;font-weight:600;font-size:16px;line-height:1.4}
+.comm li b{font-family:var(--display);font-size:12px;text-transform:uppercase;margin-right:8px;font-weight:800}
+@media (max-width:1000px){.comm{grid-template-columns:1fr}}
+
+/* skills */
+.skills{background:var(--white)}
+.skillgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,40px)}
+.skillgrid h3{font-size:20px;margin-bottom:16px}
+.cloud{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.cloud li{font-weight:700;font-size:14.5px;padding:7px 14px;border:var(--line);border-radius:999px;background:var(--white)}
+.cloud li:nth-child(4n+1){background:var(--yellow)}
+.cloud li:nth-child(4n+2){background:var(--pink)}
+.cloud li:nth-child(4n+3){background:var(--lime)}
+.cloud li:nth-child(4n+4){background:var(--teal)}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(36px,5vw,60px)}
+.edu div{border-top:var(--line);padding-top:14px}
+.edu b{display:block;font-family:var(--display);font-size:15px;text-transform:uppercase;line-height:1.15;font-weight:800}
+.edu span{display:block;margin-top:8px;font-weight:500;font-size:16px}
+
+/* contact */
+.contact{background:var(--pink);border-bottom:0}
+.contact h2{font-size:clamp(40px,9vw,128px);line-height:.88;letter-spacing:-.045em;max-width:12ch}
+.contact p{max-width:44ch;font-size:20px;font-weight:600;margin:24px 0 0}
+.addr{display:inline-block;margin-top:24px;font-family:var(--display);font-weight:800;font-size:clamp(14px,2vw,22px);word-break:break-all;background:#fff;border:var(--line);padding:10px 16px;border-radius:12px;box-shadow:4px 4px 0 var(--ink)}
+footer{background:var(--ink);color:#fff;padding:22px 0;font-weight:600;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* viewer */
+dialog{border:0;padding:0;background:transparent;width:min(1280px,96vw);max-width:96vw;max-height:94vh;overflow:visible}
+dialog::backdrop{background:rgba(18,18,26,.9)}
+dialog img{width:auto;max-width:100%;max-height:88vh;margin:0 auto;border:var(--line);border-radius:14px;background:#fff}
+dialog button{position:absolute;top:-8px;right:0;z-index:2;background:var(--yellow);color:var(--ink);border:var(--line);border-radius:999px;padding:9px 18px;font:800 13px var(--display);text-transform:uppercase;cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){
+  .marquee .track{animation:none;flex-wrap:wrap;white-space:normal}
+  html{scroll-behavior:auto}
+}
+@media (max-width:1000px){
+  .wall{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero-grid,.two{grid-template-columns:1fr}
+  .cols,.skillgrid,.edu{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .nav li.hide{display:none}
+  .statrow,.did,.bento{grid-template-columns:1fr}
+  .wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .collage{min-height:340px}
+  .badge{right:0;top:-34px}
+  .bento figcaption{align-items:flex-start;flex-direction:column;gap:8px}
+  .brand span{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i>ZB</i><span>Zainab Batool</span></a>
+    <ul>
+      <li class="hide"><a class="pill" href="#work">Work</a></li>
+      <li class="hide"><a class="pill" href="#process">Process</a></li>
+      <li class="hide"><a class="pill" href="#yeses">Replies</a></li>
+      <li class="hide"><a class="pill" href="#programs">Programs</a></li>
+      <li><a class="pill go" href="#contact">Hire me</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="top">
+        <h1><span>Zainab</span><span class="o">Batool</span></h1>
+        <a class="open" href="#contact"><i class="dot"></i><b>Open to work</b><span>Remote program and partnerships roles in the UK, US and EU</span></a>
+      </div>
+      <div class="tags">
+        <span class="sticker pink">Events</span>
+        <span class="sticker cobalt">Partnerships</span>
+        <span class="sticker lime">Programs</span>
+        <span class="sticker">Vendors</span>
+        <span class="sticker teal">Email marketing</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <p class="shout">From cold email to <mark>doors open</mark>.</p>
+          <p class="lead">Four years producing international summits and leadership programs across Europe and the US. I bring in the partners, the vendors and the speakers, then run the room.</p>
+          <div class="cta">
+            <a class="btn" href="#work">See the work</a>
+            <a class="btn alt" href="#contact">Say hello</a>
+          </div>
+        </div>
+        <div class="collage">
+          <div class="badge"><div><b>500+</b><span>attended KufiCon 2026</span></div></div>
+          <button type="button" class="c1" data-full="img/expo-hall.jpg" data-alt="Expo Hall and Artists Alley mockup with numbered booth plan" aria-label="Enlarge Expo Hall mockup"><img src="img/expo-hall.jpg" width="1280" height="797" alt="Expo Hall and Artists Alley mockup with numbered booth plan"></button>
+          <button type="button" class="c2" data-full="img/main-hall.jpg" data-alt="Main session hall mockup with stage look, floor plan and equipment list" aria-label="Enlarge Main Hall mockup"><img src="img/main-hall.jpg" width="1280" height="853" alt="Main session hall mockup with stage look, floor plan and equipment list"></button>
+          <button type="button" class="c3" data-full="img/lounge-hall.jpg" data-alt="Lounge and networking hall mockup with furniture, stage setup and wayfinding" aria-label="Enlarge Lounge Hall mockup"><img src="img/lounge-hall.jpg" width="1280" height="853" alt="Lounge and networking hall mockup with furniture, stage setup and wayfinding"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span class="item">500+ attendees</span><span class="item">30+ vendors onboarded</span><span class="item">80+ delegates</span><span class="item">40+ countries</span><span class="item">Europe and the US</span><span class="item">4 years of summits</span><span class="item">English C2</span><span class="item">Email marketing</span>
+      <span class="item">500+ attendees</span><span class="item">30+ vendors onboarded</span><span class="item">80+ delegates</span><span class="item">40+ countries</span><span class="item">Europe and the US</span><span class="item">4 years of summits</span><span class="item">English C2</span><span class="item">Email marketing</span>
+    </div>
+  </div>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="case-head">
+        <h2 class="sec-title" style="margin:0">KufiCon<br>2026</h2>
+        <p>A summit for Muslim creatives, changemakers and storytellers at Plano Event Center, Texas. Wondr designed and managed it. I ran production.</p>
+      </div>
+
+      <div class="statrow">
+        <div class="stat"><b>500+</b><span>attendees through the doors</span></div>
+        <div class="stat"><b>30+</b><span>vendors, artists and booth partners onboarded within client budgets</span></div>
+        <div class="stat"><b>1,000+</b><span>community that vendors and sponsors were pitched on</span></div>
+      </div>
+
+      <div class="bento">
+        <figure>
+          <button type="button" data-full="img/expo-hall.jpg" data-alt="Expo Hall and Artists Alley mockup with numbered booth plan, signage, drape and inclusions" aria-label="Enlarge Expo Hall mockup">
+            <img src="img/expo-hall.jpg" width="1280" height="797" alt="Expo Hall and Artists Alley mockup with numbered booth plan, signage, drape and inclusions" loading="lazy">
+          </button>
+          <figcaption><span class="sticker yellow">Mockup</span>Expo Hall and Artists Alley. A numbered booth plan with uniform drape, table covers and signage so every stall reads as part of one show.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" data-full="img/main-hall.jpg" data-alt="Main session hall mockup with stage look, floor plan and itemised equipment list" aria-label="Enlarge Main Hall mockup">
+            <img src="img/main-hall.jpg" width="1280" height="853" alt="Main session hall mockup with stage look, floor plan and itemised equipment list" loading="lazy">
+          </button>
+          <figcaption><span class="sticker lime">Mockup</span>Main session hall. Stage look, floor plan and an itemised equipment list with venue pricing.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" data-full="img/lounge-hall.jpg" data-alt="Lounge and networking hall mockup with furniture, stage setup, wayfinding and equipment list" aria-label="Enlarge Lounge Hall mockup">
+            <img src="img/lounge-hall.jpg" width="1280" height="853" alt="Lounge and networking hall mockup with furniture, stage setup, wayfinding and equipment list" loading="lazy">
+          </button>
+          <figcaption><span class="sticker teal">Mockup</span>Lounge and networking hall. Furniture mix, stage setup, wayfinding and equipment per hall.</figcaption>
+        </figure>
+      </div>
+
+      <div class="did">
+        <div><b>Vendors</b>Compared every proposal in a matrix on cost, scope and delivery timeline, then negotiated terms through to on-site delivery.</div>
+        <div><b>Production</b>Kept creative, logistics, production and timelines aligned across the client, the internal team and vendors.</div>
+        <div><b>Print and logistics</b>Tracked orders, specifications and delivery dates in a master inventory so everything reached the venue on schedule.</div>
+        <div><b>Design in Figma</b>Built the run-of-show, event layouts and venue concepts to venue requirements and client budgets, and assigned on-ground responsibilities.</div>
+        <div><b>People</b>Onboarded speakers, content creators, industry leaders and volunteers against the event goals.</div>
+        <div><b>Audience</b>Ran social publishing, audience interaction and outreach before, during and after the event from a content calendar.</div>
+      </div>
+
+      <div class="links">
+        <a href="https://www.kuficon.com/" target="_blank" rel="noopener">Visit kuficon.com</a>
+        <a href="https://www.madebywondr.com/" target="_blank" rel="noopener">Visit Wondr</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="pintro">
+        <h2 class="sec-title" style="margin:0">From board<br>to venue</h2>
+        <p>Every room on the KufiCon site plan went through the same working board: a mockup, an equipment list, real venue photos and a cost line for each space.</p>
+      </div>
+      <div class="rooms" aria-label="Spaces planned">
+        <span class="sticker yellow">Collinwood I</span><span class="sticker lime">Collinwood II and III</span><span class="sticker pink">Courtyard</span><span class="sticker teal">Windhaven</span><span class="sticker orange">North Entrance inside</span><span class="sticker">North Entrance outside</span>
+      </div>
+
+      <div class="psteps">
+        <div class="pstep"><span class="sticker yellow">1 Map the space</span><p>A space overview of Plano Event Center, a load-in and load-out schedule and branding placements, all on one board.</p></div>
+        <div class="pstep"><span class="sticker lime">2 Room by room</span><p>Each space gets a mockup, an equipment list with options and pricing, and real venue photos side by side.</p></div>
+        <div class="pstep"><span class="sticker pink">3 Cost it</span><p>Line items roll up into committed spend by room and a split between the venue and outside vendors.</p></div>
+      </div>
+
+      <figure class="pframe">
+        <button type="button" data-full="img/board.jpg" data-alt="KufiCon event design and production board with a mockup, equipment list and real pictures for every room" aria-label="Enlarge production board">
+          <img src="img/board.jpg" width="1193" height="642" alt="KufiCon event design and production board with a mockup, equipment list and real pictures for every room">
+        </button>
+        <figcaption><b>The production board</b>One board for the whole venue. Tap to zoom in.</figcaption>
+      </figure>
+
+      <div class="ptwo">
+        <figure class="pframe">
+          <button type="button" data-full="img/canvas.jpg" data-alt="Working canvas with stage mockups, real venue pictures and equipment example images" aria-label="Enlarge working canvas">
+            <img src="img/canvas.jpg" width="1071" height="580" alt="Working canvas with stage mockups, real venue pictures and equipment example images">
+          </button>
+          <figcaption><b>Where it started</b>The rough canvas: stage mockups next to real venue photos and equipment references, before any of it was tidied.</figcaption>
+        </figure>
+        <figure class="pframe">
+          <button type="button" data-full="img/budget.png" data-alt="Committed spend by room chart and venue versus outside vendors split" aria-label="Enlarge budget view">
+            <img src="img/budget.png" width="793" height="245" alt="Committed spend by room chart and venue versus outside vendors split">
+          </button>
+          <figcaption><b>Where the money went</b>Committed spend by room, calculated from the line items on each room tab.</figcaption>
+        </figure>
+      </div>
+
+      <div class="pstats">
+        <div class="stat"><b>6</b><span>spaces mocked up and costed one by one</span></div>
+        <div class="stat"><b>$34,760</b><span>total estimate tracked across rooms</span></div>
+        <div class="stat"><b>66%</b><span>of the estimate with outside vendors, 34% with the venue</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="yeses" id="yeses">
+    <div class="wrap">
+      <div class="yeses-head">
+        <h2 class="sec-title" style="margin:0">Real replies.<br>Real yeses.</h2>
+        <p class="note">Outreach to vendors, artists and communities, and the team reacting when it landed. Names and avatars are blurred. Tap any card to read it.</p>
+      </div>
+      <div class="wall">
+        <figure class="card">
+          <button type="button" data-full="img/chat-artist.jpg" data-alt="Artist Gallery vendor asking to join and being told yes" aria-label="Enlarge chat"><img src="img/chat-artist.jpg" width="591" height="404" alt="Artist Gallery vendor asking to join and being told yes" loading="lazy"></button>
+          <figcaption><span class="sticker yellow">Artist Gallery vendor asks to join</span></figcaption>
+        </figure>
+        <figure class="card">
+          <button type="button" data-full="img/chat-offer.jpg" data-alt="Limited-time registration offer and the vendor's excited reply" aria-label="Enlarge chat"><img src="img/chat-offer.jpg" width="591" height="976" alt="Limited-time registration offer and the vendor's excited reply" loading="lazy"></button>
+          <figcaption><span class="sticker pink">Limited offer, vendor moves forward</span></figcaption>
+        </figure>
+        <figure class="card">
+          <button type="button" data-full="img/chat-yes.jpg" data-alt="Vendor confirming they will join and send payment" aria-label="Enlarge chat"><img src="img/chat-yes.jpg" width="591" height="670" alt="Vendor confirming they will join and send payment" loading="lazy"></button>
+          <figcaption><span class="sticker lime">Vendor confirms, payment on the way</span></figcaption>
+        </figure>
+        <figure class="card">
+          <button type="button" data-full="img/slack-team.jpg" data-alt="Team channel celebrating a confirmed vendor" aria-label="Enlarge chat"><img src="img/slack-team.jpg" width="591" height="755" alt="Team channel celebrating a confirmed vendor" loading="lazy"></button>
+          <figcaption><span class="sticker teal">The team after a vendor said yes</span></figcaption>
+        </figure>
+        <figure class="card">
+          <button type="button" data-full="img/slack-goat.jpg" data-alt="Team channel reacting to community outreach" aria-label="Enlarge chat"><img src="img/slack-goat.jpg" width="591" height="818" alt="Team channel reacting to community outreach" loading="lazy"></button>
+          <figcaption><span class="sticker">The team after a community share</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="giic" id="programs">
+    <div class="wrap">
+      <h2 class="sec-title">YIC Prague<br>and GLF Italy</h2>
+      <div class="two">
+        <div>
+          <p class="lead" style="margin-top:0;font-weight:600">Two international leadership programs, each delivered end to end for 80+ delegates from 40+ countries, with Global Institute of Impactful Change.</p>
+          <div class="chips" aria-label="Delegate countries">
+            <span class="sticker">Czech Republic</span><span class="sticker">Italy</span><span class="sticker">Turkey</span><span class="sticker">Switzerland</span><span class="sticker">Thailand</span><span class="sticker">Hungary</span><span class="sticker">Spain</span><span class="sticker">Egypt</span><span class="sticker">Morocco</span><span class="sticker">South Africa</span><span class="sticker">and more</span>
+          </div>
+                    <div class="links"><a href="https://thegiic.org/" target="_blank" rel="noopener">Visit thegiic.org</a></div>
+        </div>
+        <div class="panel">
+          <h3>What I owned</h3>
+          <ul>
+            <li>Agendas, hotels, delegate onboarding, speaker programs, layouts and on-site execution.</li>
+            <li>Partnership proposals and MOUs, developed, negotiated and finalized.</li>
+            <li>New partner and sponsor conversations opened through cold outreach.</li>
+            <li>Live scheduling, speaker coordination and delegate communication.</li>
+            <li>A team of 16 to 20 across partnerships, communications, logistics and operations.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="proof">
+        <h3>On the public record</h3>
+        <p class="pnote">Screenshots from the live GIIC website, where the Global Leaders Forum 2026 is documented in the public gallery.</p>
+        <div class="pgrid">
+          <figure class="shot">
+            <button type="button" data-full="img/giic-gallery.jpg" data-alt="GIIC gallery page headline: Moments That Move The World Forward, from the Global Leadership Forum 2026" aria-label="Enlarge GIIC gallery screenshot">
+              <span class="bar"><i></i><i></i><i></i><span>thegiic.org/gallery</span></span>
+              <img src="img/giic-gallery.jpg" width="1280" height="585" alt="GIIC gallery page headline: Moments That Move The World Forward, from the Global Leadership Forum 2026">
+            </button>
+            <figcaption><b>The GLF 2026 gallery</b>GIIC's public gallery for the forum.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" data-full="img/giic-desk.jpg" data-alt="GLF 2026 gallery photos: registration desk with GIIC and Global Leaders Forum banners, delegates and a group photo" aria-label="Enlarge GIIC photo grid screenshot">
+              <span class="bar"><i></i><i></i><i></i><span>thegiic.org/gallery</span></span>
+              <img src="img/giic-desk.jpg" width="1280" height="512" alt="GLF 2026 gallery photos: registration desk with GIIC and Global Leaders Forum banners, delegates and a group photo" loading="lazy">
+            </button>
+            <figcaption><b>On the ground</b>Registration desk, delegates and the group photo from the gallery.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" data-full="img/giic-home.jpg" data-alt="GIIC homepage: Where Emerging Leaders Meet The World's Most Urgent Questions" aria-label="Enlarge GIIC homepage screenshot">
+              <span class="bar"><i></i><i></i><i></i><span>thegiic.org</span></span>
+              <img src="img/giic-home.jpg" width="1280" height="445" alt="GIIC homepage: Where Emerging Leaders Meet The World's Most Urgent Questions" loading="lazy">
+            </button>
+            <figcaption><b>The institute</b>GIIC convenes emerging leaders, policymakers and practitioners.</figcaption>
+          </figure>
+        </div>
+        <div class="links"><a href="https://thegiic.org/gallery/" target="_blank" rel="noopener">Open the GIIC gallery</a><a href="https://thegiic.org/" target="_blank" rel="noopener">Open thegiic.org</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="more">
+    <div class="wrap">
+      <h2 class="sec-title">The short<br>version</h2>
+      <div class="cols">
+        <div class="mini">
+          <span class="when">Jul 2026 to now</span>
+          <h3>Creative Specialist</h3>
+          <p class="org">Wondr, event design and management. US, remote.</p>
+          <ul><li>Production lead on KufiCon 2026.</li><li>30+ vendors onboarded and managed.</li><li>Run-of-show and layouts in Figma.</li></ul>
+        </div>
+        <div class="mini">
+          <span class="when">Sep 2022 to Jul 2026</span>
+          <h3>Event Partnerships and Operations Officer</h3>
+          <p class="org">Global Institute of Impactful Change. US, remote.</p>
+          <ul><li>YIC Prague and GLF Italy, end to end.</li><li>Partnership proposals and MOUs.</li><li>Promotion through social and multi-channel comms.</li></ul>
+        </div>
+        <div class="mini">
+          <span class="when">Feb to Sep 2025</span>
+          <h3>Creative Marketing and Brand Specialist</h3>
+          <p class="org">TechXpert, AI, web and mobile product firm. Remote.</p>
+          <ul><li>SEO blogs, web copy and campaign messaging.</li><li>Presentations and moodboards in Figma and Canva.</li><li>Content calendars across concurrent projects.</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills">
+    <div class="wrap">
+      <h2 class="sec-title">What I bring</h2>
+      <div class="comm">
+        <div>
+          <h3>Communication is the through-line</h3>
+          <p>Fluent in English (C2), and it shows up in every role: the emails that open doors, the terms that get signed and the updates people read.</p>
+        </div>
+        <ul>
+          <li><b>Outreach</b>Cold outreach that opened new partner and sponsor conversations.</li>
+          <li><b>Negotiation</b>Partnership proposals, MOUs and vendor terms, negotiated and finalized.</li>
+          <li><b>Live</b>Speaker coordination and delegate communication while events were running.</li>
+          <li><b>Email</b>Email marketing is a core skill, alongside outreach and campaign messaging.</li>
+          <li><b>Public</b>Social publishing, SEO writing and campaign messaging across platforms.</li>
+        </ul>
+      </div>
+      <div class="skillgrid">
+        <div><h3>Partnerships and B2B</h3><ul class="cloud"><li>Strategic partnerships</li><li>Partnership acquisition</li><li>MOU negotiation</li><li>B2B outreach</li><li>Client management</li><li>Stakeholder engagement</li><li>Vendor management</li></ul></div>
+        <div><h3>Programs and operations</h3><ul class="cloud"><li>Program delivery</li><li>Event production</li><li>Run of show</li><li>Venue and space planning</li><li>Logistics</li><li>Budget tracking</li><li>Speaker and delegate management</li><li>Exhibitor acquisition</li></ul></div>
+        <div><h3>Growth and marketing</h3><ul class="cloud"><li class="core">Email marketing</li><li>Business development</li><li>Audience growth</li><li>Social media strategy</li><li>Content and SEO</li><li>Campaigns</li><li>Brand strategy</li><li>Corporate communications</li><li>Market research</li><li>Figma</li><li>Canva</li></ul></div>
+      </div>
+      <div class="edu">
+        <div><b>MBA, Marketing</b><span>Bahria University Islamabad, 2025 to 2027</span></div>
+        <div><b>BS English Literature and Linguistics</b><span>Fatima Jinnah University Rawalpindi, 2018 to 2022</span></div>
+        <div><b>Languages</b><span>Urdu (native), Pashto (mother tongue), English (C2)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Got a room to fill?</h2>
+      <p>I am open to remote program and partnerships roles in the UK, US and EU. Send a note and I will reply with availability and references.</p>
+      <div class="cta">
+        <a class="btn" href="mailto:thezainabbatool08@gmail.com">Email me</a>
+        <a class="btn alt" href="https://www.linkedin.com/in/zainab-batool-704623425/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <span class="addr">thezainabbatool08@gmail.com</span>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Zainab Batool</span><span>Events, partnerships and programs</span></div></footer>
+
+<dialog id="viewer" aria-label="Enlarged image">
+  <img id="viewer-img" src="" alt="">
+  <button type="button" id="viewer-close">Close</button>
+</dialog>
+
+<script>
+(function(){
+  var dlg=document.getElementById('viewer'),img=document.getElementById('viewer-img');
+  document.querySelectorAll('button[data-full]').forEach(function(b){
+    b.addEventListener('click',function(){
+      img.src=b.getAttribute('data-full');img.alt=b.getAttribute('data-alt')||'';
+      if(dlg.showModal){try{dlg.showModal()}catch(e){}}
+    });
+  });
+  document.getElementById('viewer-close').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+})();
+</script>
+</body>
+</html>
