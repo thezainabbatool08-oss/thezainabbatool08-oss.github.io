@@ -174,13 +174,15 @@ section{padding:clamp(60px,8vw,112px) 0;border-bottom:var(--line)}
 
 /* giic */
 .giic{background:var(--teal)}
+.tx{background:var(--yellow)}
+.tx .panel li::before{background:var(--cobalt)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
 .panel{background:#fff;border:var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);box-shadow:var(--shadow)}
 .panel h3{font-size:15px;margin-bottom:14px;letter-spacing:0}
 .panel ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .panel li{padding-left:26px;position:relative;font-weight:500}
 .panel li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--pink);border:2px solid var(--ink)}
-.giic .lead{font-size:20px;max-width:none}
+.giic .lead,.tx .lead{font-size:20px;max-width:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chips .sticker{font-size:11.5px;padding:8px 13px}
 .chips .sticker:nth-child(5n+1){background:var(--yellow)}
@@ -526,6 +528,58 @@ dialog button{position:absolute;top:-8px;right:0;z-index:2;background:var(--yell
     </div>
   </section>
 
+  <section class="tx" id="techxpert">
+    <div class="wrap">
+      <h2 class="sec-title">TechXpert</h2>
+      <div class="two">
+        <div>
+          <p class="lead" style="margin-top:0;font-weight:600">Creative marketing and brand work for a product engineering firm that builds SaaS platforms, web and mobile apps, and AI systems. February to September 2025, remote.</p>
+          <div class="chips" aria-label="Channels and tools">
+            <span class="sticker">Instagram</span><span class="sticker">Facebook</span><span class="sticker">LinkedIn</span><span class="sticker">Website</span><span class="sticker">SEO blogs</span><span class="sticker">Figma</span><span class="sticker">Canva</span>
+          </div>
+          <div class="links"><a href="https://www.techxpert.io/" target="_blank" rel="noopener">Visit techxpert.io</a></div>
+        </div>
+        <div class="panel">
+          <h3>What I owned</h3>
+          <ul>
+            <li>Brand growth and digital marketing across Instagram, Facebook, LinkedIn and the web, through content strategy, creative campaigns and audience engagement.</li>
+            <li>SEO blogs, website copy, social content and campaign messaging, tailored to each platform.</li>
+            <li>Branded presentations and moodboards in Figma and Canva, plus website and landing-page UI concepts.</li>
+            <li>Content calendars and publishing workflows across concurrent projects, backed by market, competitor and audience research.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="proof">
+        <h3>The company, on the public record</h3>
+        <p class="pnote">Screenshots from the live TechXpert website, the firm I did this marketing and brand work for.</p>
+        <div class="pgrid">
+          <figure class="shot">
+            <button type="button" data-full="img/tx-home.jpg" data-alt="TechXpert homepage: We Design, Engineer and Scale Digital Web Apps" aria-label="Enlarge screenshot: The firm">
+              <span class="bar"><i></i><i></i><i></i><span>techxpert.io</span></span>
+              <img src="img/tx-home.jpg" width="1264" height="585" alt="TechXpert homepage: We Design, Engineer and Scale Digital Web Apps">
+            </button>
+            <figcaption><b>The firm</b>TechXpert designs, engineers and scales digital products.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" data-full="img/tx-services.jpg" data-alt="TechXpert services: Cloud Migration, Mobile Engineering, Digital Transformation and Agentic AI Systems" aria-label="Enlarge screenshot: What they build">
+              <span class="bar"><i></i><i></i><i></i><span>techxpert.io/#services</span></span>
+              <img src="img/tx-services.jpg" width="1264" height="495" alt="TechXpert services: Cloud Migration, Mobile Engineering, Digital Transformation and Agentic AI Systems" loading="lazy">
+            </button>
+            <figcaption><b>What they build</b>Cloud migration, mobile engineering, digital transformation and agentic AI systems.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" data-full="img/tx-cases.jpg" data-alt="TechXpert case studies: Seek Travel and Discover, EarlyBird Finds and Belius" aria-label="Enlarge screenshot: Case studies">
+              <span class="bar"><i></i><i></i><i></i><span>techxpert.io/#case-studies</span></span>
+              <img src="img/tx-cases.jpg" width="1264" height="495" alt="TechXpert case studies: Seek Travel and Discover, EarlyBird Finds and Belius" loading="lazy">
+            </button>
+            <figcaption><b>Case studies</b>Travel, commerce and mobility products shipped for clients.</figcaption>
+          </figure>
+        </div>
+        <div class="links"><a href="https://www.techxpert.io/" target="_blank" rel="noopener">Open techxpert.io</a></div>
+      </div>
+    </div>
+  </section>
+
   <section class="more">
     <div class="wrap">
       <h2 class="sec-title">The short<br>version</h2>
@@ -545,7 +599,7 @@ dialog button{position:absolute;top:-8px;right:0;z-index:2;background:var(--yell
         <div class="mini">
           <span class="when">Feb to Sep 2025</span>
           <h3>Creative Marketing and Brand Specialist</h3>
-          <p class="org"><a href="https://www.techxpert.io/" target="_blank" rel="noopener">TechXpert</a>, AI, web and mobile product firm. Remote.</p>
+          <p class="org">TechXpert, AI, web and mobile product firm. Remote.</p>
           <ul><li>SEO blogs, web copy and campaign messaging.</li><li>Presentations and moodboards in Figma and Canva.</li><li>Content calendars across concurrent projects.</li></ul>
         </div>
       </div>
